@@ -1,78 +1,144 @@
-package javastack;
+public class Stack 
 
-public class JavaStack {
+{
+    
+     int top;
+     int stackSize;
+     int stackArr[];
 
-public int[] stk = new int[10];
+    
 
-public int top;
+Stack (int size )
+   
+{
+        
+        this.stackSize=size;
 
- JavaStack(){
-     this.top = -1;
-}
+        this.stackArr= new int[stackSize];
 
-public boolean isEmpty(){
-    if(this.top == -1)
+        this.top = -1;
+    }
+
+public boolean isEmpty()
+    
+{
+        
+if(top== -1)
+           
         return true;
-    else{
+        
+else
+           
         return false;
     }
-}
 
-public boolean isFull(){
-    if(this.top == (10-1)){
-        return true;
-    }
-    else{
-        return false;
+public boolean isFull()
+    
+{
+       
+      if (top==(stackSize-1))
+                
+            return true;
+       
+     else  
+            
+            return false;
     }
 
-}
+public void push(int data)
 
-public void push(int e){
-    if(isFull() == true){
-        System.out.println("stack is full:");
-    }
-    else{
-        this.top = this.top+1;
-       stk[this.top]=e;
-    }
-}
-
-public int pop(){
-    int e = 0;
-    if(isEmpty() == true){
-       System.out.println("stack is empty:");
-    }
-    else{
-        e = this.stk[this.top];
-        this.top = this.top-1;
-
-        System.out.println(e+ " ");
-       }    
-    return e;
-}
-public void display(){
-    if(isEmpty() == true){
-        System.out.println("stack is empty:");
-    }
-    else{
-        System.out.println("stack's elements:");
-        for(int i=this.top; i>=0; i--){
-            System.out.println(stk[i]);
-        }
-        System.out.println(" ");    
-    }
+{
+    
+     if(isFull()==true)
+   
+        System.out.print("no more");
+   
+   else
+   
+         top=top+1;
+    
+      stackArr[top]=data;
+   
 }
 
 
-public static void main(String[] args) {
-    // TODO code application logic here
-    JavaStack obj = new JavaStack();
-    obj.push(2);
-    obj.push(23);
-    obj.push(25);
-    obj.pop();
-    obj.display();
+public void pop()
+
+{
+    
+       if(isEmpty()==true)
+    
+        System.out.print("no data");
+    
+    
+    else
+    
+    {   
+        
+     top=top-1;
+        
+    }
+    
+}    
+
+public void display()
+
+
+{
+    
+       if (isEmpty()==true)
+       
+       System.out.print("The Stack is Empty");
+    
+    else
+   
+ {
+       
+        System.out.print("The Stack's Element");
+      
+        System.out.println("");
+      
+        for(int i=top; i>=0; i--)
+      
+         System.out.println(stackArr[i]);
+    
+         System.out.print(" ");
+    }
+    
+   
+    System.out.println("");
 
 }
+
+
+
+
+public static void main(String[] agrs)
+
+
+{
+   
+
+Stack obj = new Stack(10);
+   
+obj.push(50);
+   
+obj.push(40);
+   
+obj.push(30);
+   
+.push(20);
+   
+obj.push(10);
+   
+.display();
+   
+   obj.pop();
+
+   obj.pop();
+
+   obj.display();
+    
+}
+
 }
